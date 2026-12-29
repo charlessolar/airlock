@@ -1,0 +1,3 @@
+# Keep the single-file release byte-identical to the portable build.
+docs/index.html -text
+*.png binary

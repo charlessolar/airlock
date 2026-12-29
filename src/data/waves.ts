@@ -1,0 +1,154 @@
+// A formation is read when the lights on the boarding hatches appear.
+export interface Group {
+  runners:number, spitters:number, eyes:number, supplies:string[], delay:number, giant?:boolean
+  entry?:'sides'|'vertical'|'left'|'gate'
+  chute?:boolean
+}
+export interface Wave { name:string, packs:Group[] }
+export const pack=(runners:number,spitters:number,eyes:number,delay:number,...supplies:string[]):Group=>({runners,spitters,eyes,delay,supplies})
+export const waves:Wave[]=[
+  {name:'First breach',packs:[
+    pack(4,1,0,0,'air'),
+    pack(9,4,0,5.0,'scatter','air'),
+    pack(11,5,1,7.3,'air')
+  ]},
+  {name:'Crossfire',packs:[
+    pack(3,2,1,0,'air','magnet'),
+    pack(6,4,1,4.3,'air'),
+    pack(3,1,1,6.7,'pierce','air'),
+    pack(8,3,1,4.7,'air'),
+    pack(4,4,2,6.2,'air','patch'),
+    pack(5,2,1,5.7,'scatter','air'),
+    pack(11,4,2,6.5,'air')
+  ]},
+  {name:'Broadside',packs:[
+    {...pack(4,1,0,0,'air','pierce'),entry:'left'},
+    {...pack(4,2,0,2.4),entry:'gate'},
+    {...pack(7,3,1,6.8,'air'),entry:'sides'},
+    {...pack(3,2,0,7.4,'air','patch'),entry:'gate'},
+    {...pack(6,1,1,2.2),entry:'left'},
+    pack(12,3,1,6.3,'air','scatter'),
+    {...pack(2,1,1,7.1,'air'),entry:'vertical'},
+    {...pack(7,2,0,2.6,'magnet'),entry:'sides'},
+    {...pack(6,2,1,6.7,'air'),entry:'vertical'},
+    pack(13,4,1,7.2,'air')
+  ]},
+  {name:'Squeeze',packs:[
+    {...pack(3,0,2,0,'air'),entry:'vertical'},
+    {...pack(6,2,0,2.5,'scatter'),entry:'sides'},
+    {...pack(9,3,1,6.6,'air'),entry:'vertical'},
+    {...pack(5,0,0,7.7,'air','magnet'),entry:'left'},
+    {...pack(2,3,2,2.1),entry:'vertical'},
+    {...pack(4,1,0,6.1,'air','pierce'),entry:'gate'},
+    {...pack(5,2,1,2.3),entry:'sides'},
+    pack(10,4,2,6.7,'air','patch'),
+    {...pack(3,2,1,7.4,'air'),entry:'vertical'},
+    {...pack(8,0,0,2.7),entry:'left'},
+    pack(11,3,3,6.8,'air')
+  ]},
+  {name:'Blackout',packs:[
+    pack(14,3,1,0,'air','magnet'),
+    {...pack(3,2,0,7.5,'air'),entry:'gate'},
+    {...pack(7,1,0,1.8,'pierce'),entry:'left'},
+    {...pack(6,4,2,6.4,'air'),entry:'sides'},
+    {...pack(3,0,2,6.7,'air','patch'),entry:'left'},
+    {...pack(5,3,0,2.6),entry:'vertical'},
+    {...pack(4,1,0,6.2,'air','scatter'),entry:'vertical'},
+    {...pack(5,2,2,2.1),entry:'sides'},
+    pack(15,2,1,6.3,'air'),
+    {...pack(4,3,2,7.3,'air','patch'),entry:'sides'},
+    pack(12,5,2,6.7)
+  ]},
+  {name:'Deck claws',packs:[
+    {...pack(2,2,1,0,'air','pierce'),entry:'left'},
+    {...pack(6,2,0,2.3),entry:'sides'},
+    pack(11,4,1,6.5,'air'),
+    {...pack(5,1,0,7.1,'air','patch'),entry:'gate'},
+    {...pack(4,1,2,2.4),entry:'vertical'},
+    {...pack(9,3,2,6.4,'air'),entry:'vertical'},
+    {...pack(4,0,1,7.3,'air','magnet'),entry:'left'},
+    {...pack(7,2,0,2.2),entry:'gate'},
+    pack(10,3,1,6.6,'air','patch'),
+    {...pack(2,0,0,7.8),giant:true,entry:'left'}
+  ]},
+  {name:'Backwash',packs:[
+    {...pack(6,1,0,0,'air','scatter'),entry:'gate'},
+    {...pack(3,2,2,1.9),entry:'left'},
+    {...pack(4,0,2,6.2,'air'),entry:'left'},
+    {...pack(6,2,0,2.0),entry:'gate'},
+    pack(16,3,1,6.3,'air','patch'),
+    {...pack(6,4,2,7.0,'air'),entry:'sides'},
+    {...pack(3,2,1,6.4,'pierce'),entry:'vertical'},
+    {...pack(8,1,0,2.1,'air'),entry:'left'},
+    {...pack(3,1,1,6.3,'air','magnet'),entry:'gate'},
+    {...pack(5,2,2,2.5),entry:'vertical'},
+    {...pack(10,2,2,6.4,'air','patch'),entry:'vertical'},
+    pack(12,5,3,6.4)
+  ]},
+  {name:'Red shift',packs:[
+    {...pack(4,3,2,0,'air','magnet'),entry:'sides'},
+    {...pack(5,0,0,6.4,'air','pierce'),entry:'left'},
+    {...pack(2,5,1,2.3),entry:'vertical'},
+    pack(8,6,2,6.2,'air'),
+    {...pack(2,1,2,6.8,'air','patch'),entry:'gate'},
+    {...pack(7,3,0,2.0),entry:'sides'},
+    {...pack(3,2,1,6.2,'air'),entry:'vertical'},
+    {...pack(6,1,2,2.2,'scatter'),entry:'sides'},
+    pack(13,5,2,6.4,'air','patch'),
+    {...pack(4,2,0,7.1),giant:true,entry:'vertical'}
+  ]},
+  {name:'Supply chute',packs:[
+    {...pack(3,1,0,0,'air','patch'),entry:'gate'},
+    {...pack(5,2,0,2.6),entry:'left'},
+    {...pack(3,0,1,6.8,'magnet'),entry:'gate',chute:true},
+    {...pack(6,1,0,2.9),entry:'vertical'},
+    pack(11,4,2,6.5,'air','scatter'),
+    {...pack(4,2,1,7.4,'air'),entry:'sides'},
+    {...pack(5,2,1,2.1),entry:'left'},
+    {...pack(2,1,1,6.2,'patch'),entry:'left',chute:true},
+    {...pack(7,1,1,2.7),entry:'gate'},
+    {...pack(7,4,3,6.4,'air','pierce'),entry:'vertical'},
+    pack(14,4,2,7.0,'air')
+  ]},
+  {name:'Fault line',packs:[
+    {...pack(4,2,1,0,'air','scatter'),entry:'vertical'},
+    {...pack(6,1,2,2.0),entry:'sides'},
+    pack(14,4,2,6.4,'air'),
+    {...pack(3,1,1,6.8,'patch'),entry:'gate',chute:true},
+    {...pack(5,3,1,2.4),entry:'left'},
+    {...pack(7,3,3,6.2,'air','magnet'),entry:'sides'},
+    {...pack(5,1,0,6.7,'air','pierce'),entry:'left'},
+    {...pack(4,4,1,1.9),entry:'vertical'},
+    {...pack(2,0,2,6.3,'patch'),entry:'vertical',chute:true},
+    {...pack(8,2,0,2.4),entry:'sides'},
+    {...pack(4,1,1,6.7),giant:true,entry:'gate'}
+  ]},
+  {name:'Starved',packs:[
+    {...pack(4,1,1,0,'air','pierce'),entry:'left'},
+    {...pack(6,2,1,2.0),entry:'gate'},
+    {...pack(3,0,2,6.1,'magnet'),entry:'vertical',chute:true},
+    {...pack(7,3,0,2.3),entry:'sides'},
+    pack(12,5,3,6.3,'air','patch'),
+    {...pack(3,1,1,6.4),entry:'gate',chute:true},
+    {...pack(8,1,1,2.6),entry:'vertical'},
+    {...pack(9,3,2,6.2,'air','scatter'),entry:'vertical'},
+    {...pack(4,1,1,6.4,'patch'),entry:'left',chute:true},
+    {...pack(5,3,2,2.1),entry:'sides'},
+    pack(15,5,1,6.1,'air'),
+    {...pack(2,1,2,6.4),entry:'sides',chute:true},
+    {...pack(8,2,1,2.2),entry:'vertical'}
+  ]},
+  {name:'Last seal',packs:[
+    pack(13,4,2,0,'air','magnet'),
+    {...pack(4,1,0,6.5,'pierce'),entry:'left',chute:true},
+    {...pack(4,3,3,2.2),entry:'vertical'},
+    {...pack(9,3,2,6.2,'air'),entry:'sides'},
+    {...pack(3,1,2,6.6,'patch'),entry:'gate',chute:true},
+    {...pack(8,2,1,2.4),entry:'left'},
+    pack(14,5,3,6.2,'air','scatter'),
+    {...pack(3,1,1,6.4,'air','patch'),entry:'left',chute:true},
+    {...pack(6,2,1,2.0),entry:'gate'},
+    {...pack(2,0,0,6.1),giant:true,entry:'vertical'}
+  ]}
+]
+
